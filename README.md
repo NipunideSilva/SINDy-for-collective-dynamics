@@ -1,0 +1,2 @@
+# SINDY for collective dynamics
+ 
