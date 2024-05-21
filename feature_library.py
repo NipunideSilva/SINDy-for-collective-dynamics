@@ -2,7 +2,7 @@ import numpy as np
 import itertools
 
 
-class AugmentedLibrary:
+class FeatureLibrary:
     def __init__(self, x, polyorder):
         """
 
@@ -20,8 +20,6 @@ class AugmentedLibrary:
             0: '1 '
         }
 
-
-        self.cond = False
 
         if polyorder:
             self.xpn_generator(polyorder, x)
@@ -53,7 +51,6 @@ class AugmentedLibrary:
                 self.augmented_x = base_values.reshape(-1, 1)
             else:
                 self.augmented_x = np.hstack((self.augmented_x, base_values.reshape(-1, 1)))
-                self.cond = True
 
             self.theta_index += 1
 

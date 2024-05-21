@@ -1,38 +1,42 @@
 import numpy as np
+from matplotlib import pyplot as plt
 from scipy.integrate import solve_ivp
+class Lorentz:
+    def __init__(self, noise=None, noise_derivative=False, noise_state=False):
 
-def lorentz_ode(t, x, lorentz_para):
+        self.x = None
+        self.t = None
 
-    dxdt = lorentz_para[0] * ( x[1] - x[0])
-    dydt = x[0] * (lorentz_para[2] - x[2] ) - x[1]
-    dzdt = x[0] * x[1] - lorentz_para[1] * x[2]
+        self.lorentz_para = np.array([28, 10, 8 / 3])  # Lorenz's parameters (chaotic)
+        self.n = 3
 
-    return [dxdt, dydt, dzdt]
+        self.x0 = np.array([-8, 7, 28])  # Initial condition
 
+        dt = 0.001
+        self.tspan = [0, 100]
+        self.teval = np.arange(self.tspan[0], self.tspan[1] + dt, dt)
+        # Options
+        self.rtol = 1e-12
+        self.atol = 1e-12 * np.ones(self.n)
 
-
-lorentz_para =  np.array([10, 28, 8/3]) #Lorenz's parameters (chaotic)
-n =  3
-
-x0=np.array([-8, 8, 27])  # Initial condition
-tspan = [.01, 50]
-teval=np.arange(.01,50.01,.01)
-# Options
-rtol = 1e-12
-atol = 1e-12 * np.ones(n)
-
-# Solve the ODE
-solution = solve_ivp(fun=lorentz_ode, t_span=tspan, y0=x0, t_eval=teval, args=(lorentz_para,), rtol=rtol, atol=atol)
-
-t = solution.t
-x = solution.y
+        self.lorentz_sol()
 
 
-# derivatives
 
-dx= np.zeros((x.shape))
-dx[0, :] = lorentz_para[0] * ( x[1, :] - x[0, :])
-dx[1, :] = x[0, :] * (lorentz_para[2] - x[2, :] ) - x[1, :]
-dx[2, :] = x[0, :] * x[1, :] - lorentz_para[1] * x[2, :]
+    @staticmethod
+    def lorentz_ode(t, x, lorentz_para):
+
+        dxdt = lorentz_para[1] * ( x[1] - x[0])
+        dydt = x[0] * (lorentz_para[0] - x[2] ) - x[1]
+        dzdt = x[0] * x[1] - lorentz_para[2] * x[2]
+
+        return [dxdt, dydt, dzdt]
+
+    def lorentz_sol(self):
+        # Solve the ODE
+        solution = solve_ivp(fun=self.lorentz_ode, t_span=self.tspan, y0=self.x0, t_eval=self.teval, args=(self.lorentz_para,), rtol=self.rtol, atol=self.atol)
+
+        self.t = solution.t
+        self.x = solution.y
 
 
