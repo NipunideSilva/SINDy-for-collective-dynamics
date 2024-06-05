@@ -3,7 +3,7 @@ from scipy.integrate import solve_ivp
 
 
 class OpinionDynamics:
-    def __init__(self, L=200, T=10, N=3, u0=None, shiGenrator=None, a=None, base=None, base_type = None):
+    def __init__(self, L=200, T=10, N=3, u0=None, coeff_set=None):
         """
         This class generates the data2 for opinion Dynamics
         using opinion dynamics kernel and ODE given in the reference.
@@ -23,7 +23,7 @@ class OpinionDynamics:
         self.N = N  # number of agents
 
         if u0 is not None:
-            self.u0 = u0
+            self.u0 = np.array(u0)
         else:
             self.u0 = np.random.uniform(0, 10, self.N)  # initial conditions
 
@@ -31,10 +31,10 @@ class OpinionDynamics:
         self.dt = self.t_eval[1] - self.t_eval[0]
         [self.t, self.y] = self.solve_ode()
 
-        if shiGenrator:
-            [self.t_approx, self.y_approx] = self.solve_ode_approx(base=base, shiGenrator=shiGenrator, a=a, base_type=base_type)
-        else:
-            [self.t, self.y] = self.solve_ode()
+        if coeff_set is not None:
+            [self.t, self.y] = self.solve_ode_approx(coeff_set)
+
+
 
     # def opinion_dynamics_kernal(r):
     #     if r >= 1:
@@ -60,11 +60,15 @@ class OpinionDynamics:
         return result_matrix
 
     @staticmethod
-    def approx_opinion_dynamics_ode(t, x, base, shiGenrator, a, N, base_type):
+    def approx_opinion_dynamics_ode(t, x, N, coeff_set):
 
         r = np.tile(x, (N, 1)) - np.tile(x, (N, 1)).transpose()
-        shi = shiGenrator.shi_for_given_Rij(base=base, Rij=np.abs(r), a=a, base_type=base_type)
-        dxdt = (1 / N) * np.sum(shi * r, axis=-1)
+        phi_approx = np.zeros(r.shape)
+
+        for i, coef in enumerate(coeff_set):
+            phi_approx += coef * (np.abs(r) ** i)
+
+        dxdt = (1 / N) * np.sum(phi_approx * r, axis=-1)
         return dxdt
 
     @staticmethod
@@ -86,7 +90,6 @@ class OpinionDynamics:
 
         return dxdt
 
-
     def opinion_dynamics_ode_for_t_steps(self, t, x):
         """
         This function evaluate the opinion dynamics ode using interaction kernal model in the paper
@@ -98,7 +101,6 @@ class OpinionDynamics:
         :param opinion_dynamics_matrix: definition of the opinion dynamics when given distance between two agents
         :return: dxdt deerivative value for given x and t
         """
-
 
         t_steps = x.shape[1]
         N = x.shape[0]
@@ -130,8 +132,13 @@ class OpinionDynamics:
 
         return [sol.t, sol.y]
 
-    def solve_ode_approx(self, base, shiGenrator, a, base_type):
-        sol = solve_ivp(self.approx_opinion_dynamics_ode, t_span=(0, self.T), y0=self.u0, t_eval=self.t_eval,
-                        args=(base,shiGenrator, a, self.N, base_type))
+    def solve_ode_approx(self, coeff_set):
+        """
+        Solve the system of ODEs
+        :return: [t, x] where x is the space vector all the agents at the time t with size [#agents, #time steps]
+        """
+        sol = solve_ivp(self.approx_opinion_dynamics_ode, t_span=(0, self.T), y0=self.u0,
+                        args=(self.N, coeff_set))
 
         return [sol.t, sol.y]
+
