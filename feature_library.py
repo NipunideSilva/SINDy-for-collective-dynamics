@@ -14,19 +14,18 @@ class FeatureLibrary:
 
         self.augmented_x = np.zeros((x.shape[0], 1))
         self.base_set = []
-        self. base_set_names = []
+        self.base_set_names = []
 
-        self.mapping ={
+        self.mapping = {
             0: '1 '
         }
-
 
         if polyorder:
             self.xpn_generator(polyorder, x)
 
     def xpn_generator(self, polyorder, x):
         # Define the set
-        no_of_dim = x.shape[1]+1
+        no_of_dim = x.shape[1] + 1
         no_of_time_steps = x.shape[0]
         elements = np.arange(no_of_dim)
         for indx, element in enumerate(elements):
@@ -64,3 +63,8 @@ class FeatureLibrary:
             self.augmented_x = np.hstack((self.augmented_x, np.cos((i + 1) * x).reshape(-1, 1)))
             self.base_set.append(f'cos({i + 1}x)')
             self.theta_index += 1
+
+        # ----------------------------------------------------------------------------------------------------#
+
+
+
