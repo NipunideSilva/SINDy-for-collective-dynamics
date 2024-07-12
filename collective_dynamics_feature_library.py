@@ -3,7 +3,7 @@ import itertools
 
 
 class FeatureLibrary:
-    def __init__(self, Rij, N, polyorder, fourier=False, polynomials= False):
+    def __init__(self, Rij, N, polyorder, bspline=False, fourier=False, polynomials= False):
         """
 
         :param Rij: distance matrix with size (l_time_steps, n_agents, n_agents)
@@ -13,8 +13,8 @@ class FeatureLibrary:
         self.feature_library_list = {}  # each feature (l_time_steps, n_agents, n_agents)
         self.theta_index = 0
         self.N = N
-
-        self.bspline_generator( R=np.abs(Rij), n_sub=100, polyorder=polyorder)
+        if bspline:
+            self.bspline_generator( R=np.abs(Rij), n_sub=100, polyorder=polyorder)
         if polynomials:
             self.xpn_generator(polyorder, np.abs(Rij))
         if fourier:
