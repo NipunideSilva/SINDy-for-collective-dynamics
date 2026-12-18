@@ -1,6 +1,14 @@
-
+# Generated and local files; original tracked research source stays visible.
 .DS_Store
-__pycache__/collective_dynamics_feature_library.cpython-312.pyc
-Collective dynamics 8.ipynb
-collective_dynamics_feature_library.py
-data/u0_2.npy
+.idea/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+.Renviron
+.env
+.env.*
+data/
+private/
+*.bundle

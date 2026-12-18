@@ -1,0 +1,24 @@
+[
+  {
+    "path": "results/historical/polynomial-kernel-recovery.png",
+    "website_asset": "assets/img/projects/sindy/polynomial-kernel-recovery.png",
+    "source_commit": "a465c9ff4b424459c8c5400f0285ecaa659c4dec",
+    "notebook": "Collective dynamics 3.ipynb",
+    "cell_zero_based": 30,
+    "output_zero_based": 0,
+    "sha256": "39960ef2a5a0470c907ef852ebe4d89a5bd15a737a6eabc2f83011a238699f13",
+    "caption": "True versus fitted kernel for phi(r)=3.5r^2-7.1, with the saved distance histogram. Analytic derivative targets; no observation noise. Candidate thumbnail.",
+    "limitations": "Do not call the sampling histogram a test distribution or the result a robustness benchmark."
+  },
+  {
+    "path": "results/historical/polynomial-trajectory-reconstruction.png",
+    "website_asset": "assets/img/projects/sindy/polynomial-trajectory-reconstruction.png",
+    "source_commit": "a465c9ff4b424459c8c5400f0285ecaa659c4dec",
+    "notebook": "Collective dynamics 4.ipynb",
+    "cell_zero_based": 25,
+    "output_zero_based": 0,
+    "sha256": "ea707bc5b5170e272d1143325e0d5411bc54716968bd33354763c870bef069d0",
+    "caption": "Ten-agent reference and learned trajectories from the stored two-realization polynomial experiment.",
+    "limitations": "Same training initial condition; adaptive learned integration; not held-out forecasting."
+  }
+]

@@ -1,0 +1,4 @@
+# Import inventory only; no tested historical lockfile or reproduction claim.
+numpy
+scipy
+matplotlib
