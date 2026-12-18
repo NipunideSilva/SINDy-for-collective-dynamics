@@ -34,6 +34,10 @@ The plot is an unchanged cached output from committed `Collective dynamics 3.ipy
 | [docs/ATTRIBUTION.md](docs/ATTRIBUTION.md)                                   | Implementation, method and presentation credit                                                |
 | `results/historical/`                                                        | Two unchanged committed notebook outputs with [exact provenance](docs/figure-provenance.json) |
 
+## Presentation context
+
+The RAPS 2024 deck qualitatively contrasts sparse and nonparametric interaction learning. Its comments on computational cost and observation requirements are not a quantitative benchmark. See [presentation context](docs/PRESENTATION_CONTEXT.md) for the specific slides, credit and date limitations.
+
 ## Execution status
 
 The original eight Python modules and nine notebooks are preserved byte-for-byte. This release adds documentation and curated cached outputs; it does not repair or rerun the historical models. **A clean clone is not an independently reproduced computational result.** Missing initial-condition arrays and source/output inconsistencies prevent a reliable run-all workflow. Read [reproducibility](docs/REPRODUCIBILITY.md) before executing notebooks. Dependencies are an import inventory, not a tested lockfile; nothing was installed or simulated for this release.

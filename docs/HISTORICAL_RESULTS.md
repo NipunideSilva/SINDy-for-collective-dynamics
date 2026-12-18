@@ -17,3 +17,5 @@ The selected public scientific record is the committed notebook content at `a465
 | Collective 8                          | Polynomial opinion approximation and qualitative trajectories            | Committed N=2/M=20/threshold .005; not a B-spline result; no stored test metrics                         |
 
 No aggregate error distribution, timing/memory benchmark, repeated-seed study or verified superiority is available. Original outputs are preserved, including unsuccessful experiments. Git commits in May–July 2024 establish upload history, not the complete research period. The exact research period/guidance and RAPS deck date/version are not newly assigned.
+
+See [RAPS presentation context](PRESENTATION_CONTEXT.md) for the qualitative comparison and its limits.
